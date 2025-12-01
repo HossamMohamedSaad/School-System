@@ -1,0 +1,26 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateclassroomsTable extends Migration {
+
+	public function up()
+	{
+		Schema::create('classrooms', function(Blueprint $table) {
+			$table->id();
+			$table->string('Name_Class');
+			$table->foreignId
+				('grade_id')->constrained('grades')
+					->onDelete('cascade')
+					->onUpdate('cascade');
+			$table->timestamps();
+		});
+	}
+
+	public function down()
+	{
+		Schema::dropIfExists('classroms');
+	}
+}
